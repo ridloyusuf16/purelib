@@ -16,19 +16,19 @@ const interests = ["Filsafat", "Sejarah", "Pendidikan", "Teknologi", "Keislaman"
 export default function Home() {
   return (
     <main className="overflow-hidden bg-brand-background text-brand-dark">
-      <section id="hero" className="relative md:px-20 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-24">
+      <section id="hero" className="relative px-8 md:px-20 pb-20 pt-16 sm:pb-24 sm:pt-24">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="relative z-10">
             <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary">
               <span className="h-2 w-2 rounded-full bg-brand-primary" />
-              Perpustakaan pribadi
+              Perpustakaan
             </p>
             <h1 className="max-w-3xl text-6xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               Pure
               <span className="text-brand-primary">Lib.</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-              Perpustakaan pribadi Muhammad Yusuf Ridlo. Sebuah ruang digital untuk mengarsipkan buku, catatan bacaan, resensi, dan gagasan yang lahir dari proses belajar sepanjang hayat.
+              Sebuah ruang digital untuk mengarsipkan buku, catatan bacaan, resensi, dan gagasan yang lahir dari proses belajar sepanjang hayat.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#collection" className="inline-flex items-center gap-3 rounded-full bg-brand-primary px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-dark">
@@ -53,13 +53,13 @@ export default function Home() {
             <div className="absolute -bottom-8 -left-8 h-36 w-36 rounded-full bg-brand-secondary/30 blur-2xl" />
             <div className="relative min-h-102.5 overflow-hidden rounded-4xl bg-brand-dark p-8 shadow-2xl shadow-brand-dark/15 sm:min-h-117.5 sm:p-12">
               <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(#e8dec7 0.7px, transparent 0.7px)", backgroundSize: "15px 15px" }} />
-              <div className="relative flex h-full min-h-86.25 items-center justify-center">
-                <div className="absolute left-[8%] top-[18%] hidden h-56 w-40 -rotate-12 rounded-md bg-[#c95f3b] p-5 text-[#fff3d9] shadow-xl sm:block">
+              <div className="relative flex flex-col h-full min-h-86.25 items-center justify-center">
+                <div className="absolute left-[8%] top-[18%] h-56 w-40 -rotate-12 rounded-md bg-[#c95f3b] p-5 text-[#fff3d9] shadow-xl sm:block">
                   <span className="text-[9px] uppercase tracking-[0.25em]">James Clear</span>
                   <p className="mt-12 text-2xl font-semibold leading-tight">Atomic<br />Habits</p>
                   <span className="mt-4 block h-px w-8 bg-[#fff3d9]/70" />
                 </div>
-                <div className="absolute right-[9%] top-[19%] hidden h-56 w-40 rotate-10 rounded-md bg-[#d7c3a2] p-5 text-[#433625] shadow-xl sm:block">
+                <div className="absolute right-[9%] top-[19%] h-56 w-40 rotate-10 rounded-md bg-[#d7c3a2] p-5 text-[#433625] shadow-xl sm:block">
                   <span className="text-[9px] uppercase tracking-[0.25em]">Multatuli</span>
                   <p className="mt-12 text-2xl font-semibold">Max<br />Havelaar</p>
                   <span className="mt-4 block h-px w-8 bg-[#433625]/50" />
@@ -92,7 +92,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="border-y border-[#e9eae8] bg-white md:px-20 py-14 sm:px-8 sm:py-16">
+      <section id="about" className="border-y border-[#e9eae8] bg-white px-8 md:px-20 py-14 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-[0.7fr_1.3fr] md:items-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-primary">Tentang <span className="block">perpustakaan</span></p>
           <p className="max-w-4xl text-lg leading-relaxed text-slate-700">
@@ -101,7 +101,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="statistic" className="px-20 md:px-20 py-12 sm:px-8">
+      <section id="statistic" className="px-8 md:px-20 py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 rounded-3xl bg-[#eaf0eb] p-6 sm:grid-cols-4 sm:p-9">
           {[["876", "Buku dalam koleksi"], ["421", "Penulis"], ["25", "Bidang minat"], ["503", "Sudah dibaca"]].map(([value, label]) => (
             <div key={label} className="border-slate-300/70 px-3 py-3 sm:border-r last:border-0">
@@ -112,7 +112,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="collection" className="px-20 md:px-20 py-16 sm:px-8 sm:py-24">
+      <section id="collection" className="px-8 md:px-20 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
             <div>
@@ -122,14 +122,14 @@ export default function Home() {
             </div>
             <a href="#collection" className="text-sm font-semibold text-brand-primary hover:text-brand-dark">Lihat semua koleksi <span aria-hidden="true">↗</span></a>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-6">
             {books.map((book, index) => (
               <article key={book.title} className="group">
                 <div className={`relative flex aspect-4/5 flex-col overflow-hidden rounded-2xl ${book.cover} p-5 shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl sm:p-7`}>
                   <span className={`text-[9px] uppercase tracking-[0.2em] ${book.ink}`}>{book.genre}</span>
                   <div className="my-auto">
                     <span className={`mb-3 block h-1 w-8 ${index === 1 ? "bg-[#d2ae73]" : "bg-current opacity-40"}`} />
-                    <h3 className={` text-2xl font-semibold leading-tight sm:text-3xl ${book.ink}`}>{book.title}</h3>
+                    <h3 className={` text-2xl font-semibold leading-tight sm:text-xl ${book.ink}`}>{book.title}</h3>
                     <p className={`mt-2 text-xs ${book.ink} opacity-75`}>{book.author}</p>
                   </div>
                   <span className={`text-[9px] uppercase tracking-[0.18em] ${book.ink} opacity-60`}>Koleksi pribadi</span>
@@ -144,7 +144,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="ongoing" className="bg-[#eaf0eb] px-20 md:px-20 py-16 sm:px-8 sm:py-20">
+      <section id="ongoing" className="bg-[#eaf0eb] px-8 md:px-20 py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">Jeda sejenak, lanjut membaca</p>
@@ -169,7 +169,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="article" className="px-20 md:px-20  py-16 sm:px-8 sm:py-24">
+      <section id="article" className="px-8 md:px-20 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
             <div>
@@ -181,7 +181,10 @@ export default function Home() {
           <div className="grid gap-5 md:grid-cols-3">
             {articles.map((article, index) => (
               <article key={article.title} className={`flex min-h-72 flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg ${index === 0 ? "md:bg-[#f0f4ef]" : ""}`}>
-                <div className="flex items-center justify-between text-xs text-slate-500"><span className="rounded-full bg-brand-primary/10 px-3 py-1.5 font-medium text-brand-primary">{article.category}</span><time>{article.date}</time></div>
+                <div className="flex items-center justify-between text-xs text-slate-500">
+                  <span className="rounded-full bg-brand-primary/10 px-3 py-1.5 font-medium text-brand-primary sm:mb-4">{article.category}</span>
+                  <time>{article.date}</time>
+                </div>
                 <h3 className="mt-7 text-xl font-semibold leading-snug">{article.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-7 text-slate-500">{article.excerpt}</p>
                 <a href="#article" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-primary hover:text-brand-dark">Baca selengkapnya <span aria-hidden="true">→</span></a>
@@ -227,7 +230,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="interests" className="px-6 py-1 md:px-20 6 sm:px-8 sm:py-20">
+      <section id="interests" className="px-8 py-14 md:px-20 6 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">Peta ketertarikan</p>
@@ -245,7 +248,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="quote" className="px-6 py-8 md:px-20 sm:px-8 sm:py-12">
+      <section id="quote" className="px-8 py-8 md:px-20 sm:py-12 bg-white">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-4xl bg-brand-dark px-7 py-12 text-center text-white sm:px-16 sm:py-16">
           <span className="absolute -left-4 -top-20 text-[15rem] leading-none text-white/4" aria-hidden="true">“</span>
           <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-[#a8cdbb]">Kutipan pilihan</p>
@@ -256,28 +259,55 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="garden" className="px-6 py-16 md:px-20 sm:px-8 sm:py-24">
+      <section id="garden" className="px-8 py-16 sm:px-8 sm:py-24 md:px-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">Ide saling bertaut</p>
-            <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Sebuah knowledge garden</h2>
-            <p className="mt-4 text-sm leading-7 text-slate-500">Buku menumbuhkan catatan. Catatan berkembang menjadi gagasan yang bisa dibagikan.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
+              Ide saling bertaut
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">
+              Sebuah knowledge garden
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-slate-500">
+              Buku menumbuhkan catatan. Catatan berkembang menjadi gagasan yang bisa dibagikan.
+            </p>
           </div>
-          <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+
+          <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
             <article className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-primary">Buku · Plato</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-primary">
+                Buku · Plato
+              </span>
               <h3 className="mt-3 text-xl font-semibold">The Republic</h3>
               <p className="mt-2 text-sm text-slate-500">Pertanyaan tentang keadilan</p>
             </article>
-            <span className="rotate-90 text-2xl text-brand-secondary md:rotate-0" aria-hidden="true">→</span>
+
+            <span
+              className="mx-auto rotate-90 text-2xl leading-none text-brand-secondary md:rotate-0"
+              aria-hidden="true"
+            >
+              →
+            </span>
+
             <article className="rounded-2xl border border-brand-primary/20 bg-[#edf4ef] p-6 text-center">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-primary">Catatan bacaan</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-primary">
+                Catatan bacaan
+              </span>
               <h3 className="mt-3 text-xl font-semibold">Apa itu negara yang adil?</h3>
               <p className="mt-2 text-sm text-slate-500">Gagasan, kutipan, dan pertanyaan</p>
             </article>
-            <span className="rotate-90 text-2xl text-brand-secondary md:rotate-0" aria-hidden="true">→</span>
+
+            <span
+              className="mx-auto rotate-90 text-2xl leading-none text-brand-secondary md:rotate-0"
+              aria-hidden="true"
+            >
+              →
+            </span>
+
             <article className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-primary">Tulisan</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-primary">
+                Tulisan
+              </span>
               <h3 className="mt-3 text-xl font-semibold">Membayangkan negara ideal</h3>
               <p className="mt-2 text-sm text-slate-500">Dari dialog Plato ke dunia hari ini</p>
             </article>
@@ -285,7 +315,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="cta" className="bg-[#eaf0eb] md:px-20 px-6 py-16 sm:px-8 sm:py-20">
+      <section id="cta" className="bg-[#eaf0eb] px-8 md:px-20 py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">Pintu selalu terbuka</p>
