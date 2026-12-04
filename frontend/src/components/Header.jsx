@@ -10,15 +10,15 @@ import {
   NavbarCollapse,
   NavbarLink,
   NavbarToggle,
-  ThemeProvider
+  // ThemeProvider
 } from "flowbite-react";
-import { customTheme } from "../../assets/js/theme.js";
+// import { customTheme } from "../../assets/js/theme.js";
 
 export default function Header() {
   const [activeLink, setActiveLink] = useState("Home");
 
   return (
-    <ThemeProvider theme={customTheme}>
+    // <ThemeProvider theme={customTheme}>
       <Navbar fluid rounded className="border-b border-brand-light px-8 md:px-20">
         <NavbarBrand href="#">
           <img src="/purelib-logo.png" className="mr-3 h-6 sm:h-9" alt="Purelib Logo" />
@@ -62,6 +62,6 @@ export default function Header() {
           </NavbarLink>
         </NavbarCollapse>
       </Navbar>
-    </ThemeProvider>
+    // </ThemeProvider>
   );
 }
