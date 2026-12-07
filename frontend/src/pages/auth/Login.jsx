@@ -52,8 +52,17 @@ export default function Login() {
         height="96"
         src="/purelib-logo.png"
         width="200"
-        className="my-4 mx-auto"
+        className="mb-4 mx-auto"
       />
+      <p className="text-start text-sm text-gray-600 dark:text-gray-400">
+        Don't have an account?{" "}
+        <a
+          href="/auth/register"
+          className="text-brand-primary hover:underline dark:text-brand-primary-light"
+        >
+          Register
+        </a>
+      </p>
       <form
         className="flex flex-col gap-4"
         method="post"

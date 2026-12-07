@@ -26,26 +26,11 @@ instance.interceptors.request.use((request) => {
   }
 );
 
+instance.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
 export default instance;
-
-// instance.interceptors.request.use(
-//     async (request) => {
-//         const session = 'tr';
-
-//         if(session && session.accessToken){
-//             request.headers.Authorization = `Bearer ${session.accessToken}`
-//         }
-
-//         return request
-//     },
-//     (error) => {
-//         return Promise.reject(error)
-//     }
-// )
-
-// instance.interceptors.response.use(
-//     (response) => response,
-//     (error) => {
-//         return Promise.reject(error)
-//     }
-// )

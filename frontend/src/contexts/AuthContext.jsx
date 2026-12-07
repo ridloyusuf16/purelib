@@ -1,5 +1,5 @@
-import { createContext, useContext, useState } from 'react';
-
+import { createContext, useContext, useState} from 'react';
+import { useNavigate } from 'react-router';
 import authService from '../services/authService';
 import {setAccessToken} from '../libs/axios';
 
@@ -7,7 +7,28 @@ const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
+    const [message, setMessage] = useState(null);
     const [status, setStatus] = useState('unauthenticated');
+
+    const navigate = useNavigate();
+
+    const register = async (payload) => {
+        setStatus('loading');
+
+        try{
+            const response = await authService.register(payload);
+
+            setMessage('Registration successful. Please log in.');
+            navigate('/auth/login');
+            return response.data;
+        } catch (error) {
+            setMessage('Registration failed. Please try again.');
+            navigate('/auth/register');
+            throw error;
+        } finally {
+            setStatus('unauthenticated');
+        }
+    };
 
     const login = async (credentials) => {
         setStatus('loading');
@@ -44,8 +65,10 @@ export const AuthProvider = ({ children }) => {
     const value = {
         user,
         status,
+        message,
         isAuthenticated: status === 'authenticated',
         isLoading: status === 'loading',
+        register,
         login,
         logout,
     };
