@@ -8,7 +8,6 @@ export default function ActivationPage() {
   const code = searchParams.get("code");
 
   const [status, setStatus] = useState("loading");
-  const [message, setMessage] = useState("Memverifikasi kode aktivasi...");
 
   useEffect(() => {
     let isMounted = true;
@@ -21,24 +20,15 @@ export default function ActivationPage() {
         const response = await authService.activation(payload);
 
         if (!isMounted) return;
-        if (!response.ok) {
+        if (!response.status == 200) {
           setStatus("failed");
-          setMessage(
-            response.data.message ||
-              "Aktivasi akun gagal atau kode sudah kedaluwarsa.",
-          );
           return;
         }
 
         setStatus("success");
-        setMessage(
-          response.data.message ||
-            "Akun kamu berhasil diaktifkan. Silakan login.",
-        );
       } catch (err) {
         if (!isMounted) return;
         setStatus("failed");
-        setMessage("Terjadi kesalahan jaringan saat memproses aktivasi.");
         console.error(err)
       }
     };
@@ -58,8 +48,7 @@ export default function ActivationPage() {
           {status == "success" ? "Activation Success" : "Activation Failed"}
         </h2>
         <p className="text-sm text-center text-slate-500 mt-2">
-          {/* {status == "success" ? "Thank you for register account in Acara" : "Confirmation code is invalid"} */}
-          {message}
+          {status == "success" ? "Thank you for register account in PureLib" : "Confirmation code is invalid"}
         </p>
         <Button
           as="a"
