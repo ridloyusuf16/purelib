@@ -4,7 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 
 import AdminLayout from "./layouts/AdminLayout.jsx";
 import AuthLayout from "./layouts/AuthLayout.jsx";
-import Login from "./pages/auth/Login.jsx";
+import Login from "./pages/auth/login";
 import Register from "./components/auth/register";
 import RegisterSuccess from "./components/auth/register-success";
 
