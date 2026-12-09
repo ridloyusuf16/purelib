@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   Avatar,
+  Button,
   Dropdown,
   DropdownDivider,
   DropdownHeader,
@@ -10,42 +11,57 @@ import {
   NavbarCollapse,
   NavbarLink,
   NavbarToggle,
-  // ThemeProvider
+  ThemeProvider
 } from "flowbite-react";
-// import { customTheme } from "../../assets/js/theme.js";
+import { HiArrowRightOnRectangle } from "react-icons/hi2";
+import { useAuth } from "../contexts/AuthContext"
+import { customTheme } from "../assets/js/theme.js";
 
 export default function Header() {
   const [activeLink, setActiveLink] = useState("Home");
+  const { isAuthenticated } = useAuth();
 
   return (
-    // <ThemeProvider theme={customTheme}>
+    <ThemeProvider theme={customTheme}>
       <Navbar fluid rounded className="border-b border-brand-light px-8 md:px-20">
         <NavbarBrand href="#">
           <img src="/purelib-logo.png" className="mr-3 h-6 sm:h-9" alt="Purelib Logo" />
           {/* <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">PureLib</span> */}
         </NavbarBrand>
         <div className="flex md:order-2 z-20">
-          <Dropdown
-            arrowIcon={false}
-            inline
-            label={
-              <Avatar alt="User settings" img="https://flowbite.com/docs/images/people/profile-picture-5.jpg" rounded />
-            }
-          >
-            <DropdownHeader>
-              <span className="block text-sm">Muhammad Yusuf Ridlo</span>
-              <span className="block truncate text-sm font-medium">yusufridlo16@gmail.com</span>
-            </DropdownHeader>
-            <DropdownItem>Dashboard</DropdownItem>
-            <DropdownItem>Cart</DropdownItem>
-            <DropdownItem>Settings</DropdownItem>
-            <DropdownDivider />
-            <DropdownItem>Sign out</DropdownItem>
-          </Dropdown>
+          {isAuthenticated === 'authenticated' ? (
+              <Dropdown
+                arrowIcon={false}
+                inline
+                label={
+                  <Avatar alt="User settings" img="https://flowbite.com/docs/images/people/profile-picture-5.jpg" rounded />
+                }
+              >
+                <DropdownHeader>
+                  <span className="block text-sm">Muhammad Yusuf Ridlo</span>
+                  <span className="block truncate text-sm font-medium">yusufridlo16@gmail.com</span>
+                </DropdownHeader>
+                <DropdownItem>Dashboard</DropdownItem>
+                <DropdownItem>Cart</DropdownItem>
+                <DropdownItem>Settings</DropdownItem>
+                <DropdownDivider />
+                <DropdownItem>Sign out</DropdownItem>
+              </Dropdown>
+            ) : (
+              <Button
+                as="a"
+                href="/auth/login"
+                className="bg-brand-primary hover:bg-brand-secondary"
+              >
+                <HiArrowRightOnRectangle className="mr-2 h-5 w-5" /> 
+                Login 
+              </Button>
+            )
+          }
           <NavbarToggle />
         </div>
         <NavbarCollapse>
-          <NavbarLink href="#hero" active={activeLink === "Home"} onClick={() => setActiveLink("Home")}>
+          <NavbarLink href="#hero" active={activeLink === "Home"} onClick={() => setActiveLink("Home")} >
             Beranda
           </NavbarLink>
           <NavbarLink href="#collection" active={activeLink === "Collection"} onClick={() => setActiveLink("Collection")}>
@@ -62,6 +78,6 @@ export default function Header() {
           </NavbarLink>
         </NavbarCollapse>
       </Navbar>
-    // </ThemeProvider>
+    </ThemeProvider>
   );
 }

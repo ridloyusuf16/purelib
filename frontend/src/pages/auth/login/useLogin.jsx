@@ -13,6 +13,7 @@ const loginSchema = zod.object({
 const useLogin = () => {
   const [visible, setVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState()
   const navigate = useNavigate();
   const { login } = useAuth();
 
@@ -46,8 +47,7 @@ const useLogin = () => {
 
       navigate("/dashboard");
     } catch (error) {
-        console.log(error)
-        throw error;
+      setError(error.message)
     } finally {
       setIsLoading(false);
     }
@@ -62,6 +62,7 @@ const useLogin = () => {
     onSubmit,
     isLoading,
     getFieldColor,
+    error
   };
 };
 

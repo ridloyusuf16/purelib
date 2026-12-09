@@ -52,7 +52,9 @@ export const AuthProvider = ({ children }) => {
             setUser(null);
             setStatus('unauthenticated');
 
-            throw error;
+            const message = error.response?.data?.message;
+
+            throw new Error(message || "Terjadi kesalahan saat login", { cause: error });
         }
     };
 

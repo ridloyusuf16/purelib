@@ -12,6 +12,7 @@ const Login = () => {
     onSubmit,
     isLoading,
     getFieldColor,
+    error,
   } = useLogin();
 
   return (
@@ -37,6 +38,7 @@ const Login = () => {
           </a>
         </p>
       </div>
+      {error && <div className="text-red-500 text-sm mb-2">{error}</div>}
       <form
         className="flex flex-col gap-4"
         method="post"
@@ -82,11 +84,6 @@ const Login = () => {
             {errors.password?.message}
           </p>
         </div>
-        {errors.root?.message && (
-          <div className="text-red-500 text-sm mb-2">
-            {errors.root?.message}
-          </div>
-        )}
         {/* <div className="flex items-center gap-2">
                 <Checkbox id="remember" />
                 <Label htmlFor="remember">Remember me</Label>
