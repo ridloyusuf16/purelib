@@ -1,4 +1,4 @@
-import { createContext, useContext, useState} from 'react';
+import { createContext, useContext, useEffect, useState} from 'react';
 import { useNavigate } from 'react-router';
 import authService from '../features/auth/authService';
 import {setAccessToken} from '../services/api';
@@ -8,9 +8,37 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [message, setMessage] = useState(null);
-    const [status, setStatus] = useState('unauthenticated');
+    const [status, setStatus] = useState('loading');
 
     const navigate = useNavigate();
+
+    useEffect(() => {
+        const restoreSession = async () => {
+            const token = sessionStorage.getItem("accessToken");
+
+            if(!token){
+                setStatus("unauthenticated");
+                return;
+            }
+
+            try{
+                setAccessToken(token);
+
+                const response = await authService.me();
+
+                setUser(response.data ?? response);
+                setStatus("authenticated");
+            } catch (error) {
+                sessionStorage.removeItem("accessToken");
+
+                setAccessToken(null);
+                setUser(null);
+                setStatus("unauthenticated");
+            }
+        }
+
+        restoreSession();
+    },[])
 
     const register = async (payload) => {
         setStatus('loading');
@@ -37,28 +65,30 @@ export const AuthProvider = ({ children }) => {
             const response = await authService.login(credentials);
 
             const accessToken = response.data;
-
+            
+            sessionStorage.setItem("accessToken", accessToken);
             setAccessToken(accessToken);
 
             const user = await authService.me();
 
             setUser(user.data);
-
             setStatus('authenticated');
 
             return user.data;
         } catch (error) {
+            sessionStorage.removeItem("accessToken");
+
             setAccessToken(null);
             setUser(null);
             setStatus('unauthenticated');
 
-            const message = error.response?.data?.message;
-
-            throw new Error(message || "Terjadi kesalahan saat login", { cause: error });
+            throw error;
         }
     };
 
     const logout = () => {
+        sessionStorage.removeItem("accessToken");
+
         setAccessToken(null);
         setUser(null);
         setStatus('unauthenticated');
