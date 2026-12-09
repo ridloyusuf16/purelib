@@ -21,17 +21,22 @@ const Login = () => {
         height="96"
         src="/purelib-logo.png"
         width="200"
-        className="mb-4 mx-auto"
+        className="mb-8 mx-auto"
       />
-      <p className="text-start text-sm text-gray-600 dark:text-gray-400">
-        Don't have an account?{" "}
-        <a
-          href="/auth/register"
-          className="text-brand-primary hover:underline dark:text-brand-primary-light"
-        >
-          Register
-        </a>
-      </p>
+      <div className="mb-2">
+        <h1 className="text-2xl font-bold text-start text-brand-dark dark:text-brand-light mb-2">
+          Login
+        </h1>
+        <p className="text-start text-sm text-gray-600 dark:text-gray-400">
+          Don't have an account?{" "}
+          <a
+            href="/auth/register"
+            className="text-brand-primary hover:underline dark:text-brand-primary-light"
+          >
+            Register
+          </a>
+        </p>
+      </div>
       <form
         className="flex flex-col gap-4"
         method="post"
@@ -77,7 +82,11 @@ const Login = () => {
             {errors.password?.message}
           </p>
         </div>
-        {errors.root?.message && <div className="text-red-500 text-sm mb-2">{errors.root?.message}</div>}
+        {errors.root?.message && (
+          <div className="text-red-500 text-sm mb-2">
+            {errors.root?.message}
+          </div>
+        )}
         {/* <div className="flex items-center gap-2">
                 <Checkbox id="remember" />
                 <Label htmlFor="remember">Remember me</Label>

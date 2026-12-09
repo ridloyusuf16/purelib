@@ -1,8 +1,8 @@
-import environment from "../config/env.js";
+// import environment from "../config/env.js";
 import axios from "axios";
 
-const instance = axios.create({
-  baseURL: environment.API_URL,
+const api = axios.create({
+  baseURL: import.meta.env.API_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -15,7 +15,7 @@ export const setAccessToken = (token) => {
   accessToken = token;
 }
 
-instance.interceptors.request.use((request) => {
+api.interceptors.request.use((request) => {
   if (accessToken) {
       request.headers.Authorization = `Bearer ${accessToken}`;
     }
@@ -26,11 +26,11 @@ instance.interceptors.request.use((request) => {
   }
 );
 
-instance.interceptors.response.use(
+api.interceptors.response.use(
   (response) => response,
   (error) => {
     return Promise.reject(error);
   }
 );
 
-export default instance;
+export default api;

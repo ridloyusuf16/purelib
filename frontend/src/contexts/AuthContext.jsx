@@ -1,7 +1,7 @@
 import { createContext, useContext, useState} from 'react';
 import { useNavigate } from 'react-router';
-import authService from '../services/authService';
-import {setAccessToken} from '../libs/axios';
+import authService from '../features/auth/authService';
+import {setAccessToken} from '../services/api';
 
 const AuthContext = createContext(null);
 

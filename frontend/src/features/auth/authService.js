@@ -1,5 +1,5 @@
-import instance from "../libs/axios.js";
-import environment from "../config/env.js";
+import instance from "../../services/api.js";
+import environment from "../../config/env.js";
 
 const authService = {
   register: async (payload) => {

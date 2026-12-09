@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams} from "react-router";
 import { Card, Button } from "flowbite-react";
-import authService from "../../../services/authService";
+import authService from "../../../features/auth/authService";
 
 export default function ActivationPage() {
   const [searchParams] = useSearchParams();

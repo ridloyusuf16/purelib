@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as zod from "zod";
-import authService from "../../../services/authService";
+import authService from "../../../features/auth/authService.js";
 import { useNavigate } from "react-router";
 
 const useRegister = () => {

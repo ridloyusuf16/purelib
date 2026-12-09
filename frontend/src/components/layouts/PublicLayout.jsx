@@ -1,12 +1,12 @@
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import Header from "../Header";
+import Footer from "../Footer";
 import { Outlet } from "react-router";
 
 export default function PublicLayout() {
   return (
     <>
       <Header />
-        <Outlet />
+      <Outlet />
       <Footer />
     </>
   );
