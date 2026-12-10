@@ -1,8 +1,8 @@
 import { Routes, Route } from "react-router";
 
-import AdminLayout from "../components/layouts/AdminLayout.jsx";
 import AuthLayout from "../components/layouts/AuthLayout.jsx";
 import GuestLayout from "../components/layouts/PublicLayout.jsx";
+import DashboardLayout from "@/components/layouts/admin/DashboardLayout.jsx"
 
 import Login from "../pages/auth/login";
 import Register from "../pages/auth/register/index.jsx";
@@ -12,11 +12,13 @@ import Home from "../pages/home/Home.jsx";
 
 import GuestRoute from "./GuestRoute.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
+import Test from "../pages/Test.jsx";
 import Dashboard from "../pages/dashboard/index.jsx";
 
 const AppRoutes = () => {
   return (
     <Routes>
+      <Route path="/test" element={<Test/>} />
       {/* Guest Routes */}
       <Route path="/" element={<GuestLayout />}>
         <Route index element={<Home />} />
@@ -24,7 +26,7 @@ const AppRoutes = () => {
       
       <Route element={<GuestRoute />}>
         <Route path="/auth" element={<AuthLayout />}>
-          <Route path="login" element={<Login />} />
+          <Route index path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
           <Route path="register/success" element={<RegisterSuccess />} />
           <Route path="activation" element={<Activation />} />
@@ -33,7 +35,9 @@ const AppRoutes = () => {
 
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/dashboard" element={<DashboardLayout />}>
+            <Route index element={<Dashboard/>} />
+        </Route>
       </Route>
     </Routes>
   );
