@@ -1,0 +1,15 @@
+import multer from "multer";
+
+const storage = multer.memoryStorage();
+const upload = multer({
+  storage,
+});
+
+export default {
+  single(fieldName) {
+    return upload.single(fieldName);
+  },
+  multiple(fieldName) {
+    return upload.array(fieldName);
+  },
+};

@@ -1,12 +1,49 @@
-import express from 'express'
-import authController from '../controllers/authController.js'
-import authMiddleware from '../middlewares/authMiddleware.js'
+import express from "express";
+import authController from "../controllers/authController.js";
+import bookController from "../controllers/bookController.js";
+import authMiddleware from "../middlewares/authMiddleware.js";
+import aclMiddleware from "../middlewares/aclMiddleware.js";
+import { ROLES } from "../utils/constants.js";
+import mediaMiddleware from "../middlewares/mediaMiddleware.js";
+import mediaController from "../controllers/mediaController.js";
 
-const router = express.Router()
+const router = express.Router();
 
-router.post('/auth/register', authController.register)
-router.post('/auth/login', authController.login)
-router.get('/auth/me', authMiddleware, authController.me)
-router.post('/auth/activation', authController.activation)
+router.post("/test", [
+  authMiddleware,
+  aclMiddleware([ROLES.MEMBER, ROLES.ADMIN]),
+  (req, res) => {
+    res.status(200).json({
+      message: "Access granted",
+    });
+  },
+]);
 
-export default router
+router.post("/auth/register", authController.register);
+router.post("/auth/login", authController.login);
+router.get("/auth/me", authMiddleware, authController.me);
+router.post("/auth/activation", authController.activation);
+
+router.post("/media/upload-single", [
+  authMiddleware,
+  aclMiddleware([ROLES.ADMIN, ROLES.MEMBER]),
+  mediaMiddleware.single("file"),
+  mediaController.single,
+]);
+router.post("/media/upload-multiple", [
+  authMiddleware,
+  aclMiddleware([ROLES.ADMIN, ROLES.MEMBER]),
+  mediaMiddleware.multiple("files"),
+  mediaController.multiple,
+]);
+router.delete(
+  "/media/remove",
+  [authMiddleware, aclMiddleware([ROLES.ADMIN, ROLES.MEMBER]), mediaController.remove]
+);
+
+router.get(
+  "/book",
+  [authMiddleware, aclMiddleware([ROLES.ADMIN])],
+  bookController.getBooks,
+);
+export default router;
