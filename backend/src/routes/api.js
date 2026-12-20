@@ -1,6 +1,6 @@
 import express from "express";
 import authController from "../controllers/authController.js";
-import bookController from "../controllers/bookController.js";
+// import bookController from "../controllers/bookController.js";
 import authMiddleware from "../middlewares/authMiddleware.js";
 import aclMiddleware from "../middlewares/aclMiddleware.js";
 import { ROLES } from "../utils/constants.js";
@@ -41,9 +41,9 @@ router.delete(
   [authMiddleware, aclMiddleware([ROLES.ADMIN, ROLES.MEMBER]), mediaController.remove]
 );
 
-router.get(
-  "/book",
-  [authMiddleware, aclMiddleware([ROLES.ADMIN])],
-  bookController.getBooks,
-);
+// router.get(
+//   "/book",
+//   [authMiddleware, aclMiddleware([ROLES.ADMIN])],
+//   bookController.getBooks,
+// );
 export default router;
