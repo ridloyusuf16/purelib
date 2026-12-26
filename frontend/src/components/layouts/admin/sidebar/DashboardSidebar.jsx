@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Sidebar,
   SidebarItem,
@@ -18,13 +17,17 @@ import {
   HiOutlineUserGroup,
   HiOutlineBookOpen,
 } from "react-icons/hi";
+import { Link, useLocation, useNavigate } from "react-router";
 
-const SidebarAdminLayout = ({ setIsOpen }) => {
-  const [activeLink, setActiveLink] = useState("Dashboard");
-  const handleClick = (menu) => {
-    setActiveLink(menu);
-    setIsOpen(false);
-  };
+const SidebarAdminLayout = ({ setIsOpen, setTitle }) => {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const handleClick = (title) => {
+    setIsOpen(false)
+    setTitle(title)
+  }
+
   return (
     <ThemeProvider theme={sidebarTheme}>
       <Sidebar
@@ -36,69 +39,82 @@ const SidebarAdminLayout = ({ setIsOpen }) => {
           img="/purelib-logo.png"
           imgAlt="Purelib logo"
           className="flex justify-center mb-8 mt-2"
+          onClick={(e) => {
+            e.preventDefault();
+            setIsOpen(false);
+            setTitle("Dashboard")
+            navigate("/dashboard");
+          }}
         />
         <SidebarItems>
           <SidebarItemGroup>
             <SidebarItem
-              href="#"
+              as={Link}
+              to="/dashboard"
               icon={HiOutlineChartPie}
-              active={activeLink === "Dashboard"}
-              onClick={() => handleClick("Dashboard")}
               className="pl-4"
+              active={pathname === "/dashboard"}
+              onClick={() => handleClick("Dashboard")}
             >
               Dashboard
             </SidebarItem>
             <SidebarItem
-              href="#"
+              as={Link}
+              to="/dashboard/book"
               icon={HiOutlineBookOpen}
               className="pl-4"
-              active={activeLink === "Books"}
-              onClick={() => handleClick("Books")}
+              active={pathname == "/dashboard/book"}
+              onClick={() => handleClick("Book")}
             >
               Books
             </SidebarItem>
             <SidebarItem
-              href="#"
+              as={Link}
+              to="/dashboard/article"
               icon={HiOutlineNewspaper}
               className="pl-4"
-              active={activeLink === "Articles"}
-              onClick={() => handleClick("Articles")}
+              active={pathname == "/dashboard/article"}
+              onClick={() => handleClick("Article")}
             >
               Articles
             </SidebarItem>
             <SidebarItem
-              href="#"
+              as={Link}
+              to="/dashboard/topics"
               icon={HiOutlineViewGrid}
               className="pl-4"
-              active={activeLink === "Topics"}
-              onClick={() => handleClick("Topics")}
+              active={pathname === "/dashboard/topic"}
+              onClick={() => handleClick()}
             >
               Topics
             </SidebarItem>
             <SidebarItem
-              href="#"
+              as={Link}
+              to="/dashboard/quotes"
               icon={HiOutlineChatAlt}
               className="pl-4"
-              active={activeLink === "Quotes"}
-              onClick={() => handleClick("Quotes")}
+              active={pathname === "/dashboard/quote"}
+              onClick={() => handleClick()}
             >
               Quotes
             </SidebarItem>
             <SidebarItem
-              href="#"
+              as={Link}
+              to="/dashboard/setting"
               icon={HiOutlineAdjustments}
               className="pl-4"
-              active={activeLink === "Settings"}
-              onClick={() => handleClick("Settings")}
+              active={pathname === "/dashboard/setting"}
+              onClick={() => handleClick()}
             >
               Settings
             </SidebarItem>
             <SidebarItem
-              href="#"
+              as={Link}
+              to="/dashboard/user"
               icon={HiOutlineUserGroup}
               className="pl-4"
-              active={activeLink === "Users"}
-              onClick={() => handleClick("Users")}
+              active={pathname === "/dashboard/user"}
+              onClick={() => handleClick()}
             >
               Users
             </SidebarItem>

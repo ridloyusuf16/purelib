@@ -13,7 +13,8 @@ import Home from "../pages/home/Home.jsx";
 import GuestRoute from "./GuestRoute.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import Test from "../pages/Test.jsx";
-import Dashboard from "../pages/dashboard/index.jsx";
+import DashboardPage from "../pages/dashboard/index.jsx";
+import BookListPage from "../pages/dashboard/book/BookListPage.jsx";
 
 const AppRoutes = () => {
   return (
@@ -36,7 +37,8 @@ const AppRoutes = () => {
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<DashboardLayout />}>
-            <Route index element={<Dashboard/>} />
+            <Route index element={<DashboardPage/>} />
+            <Route path="book" element={<BookListPage/>}/>
         </Route>
       </Route>
     </Routes>

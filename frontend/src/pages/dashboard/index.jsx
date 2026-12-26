@@ -1,6 +1,6 @@
 import { useAuth } from "../../contexts/AuthContext";
 
-const Dashboard = () => {
+const DashboardPage = () => {
   const { user } = useAuth();
   return (
     <>
@@ -9,4 +9,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default DashboardPage;

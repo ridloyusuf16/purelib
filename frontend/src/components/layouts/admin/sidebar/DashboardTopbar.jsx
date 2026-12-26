@@ -11,13 +11,24 @@ import { AiOutlineClose } from "react-icons/ai";
 import { useAuth } from "@/contexts/AuthContext";
 
 
-const DashboardTopbar = ({ setIsOpen, isOpen }) => {
+const DashboardTopbar = ({ setIsOpen, isOpen, title }) => {
   const {user, logout} = useAuth()
 
   return (
     <div className="bg-brand-background w-full h-14 flex flex-row items-center justify-between px-6">
-      <div>
-        <h1 className="font-semibold text-xl text-brand-dark">Dashboard</h1>
+      <div className="flex flex-row items-center gap-2">
+        <Button
+          color="light"
+          className="bg-brand-background border-0 lg:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? (
+            <AiOutlineClose className="h-6 w-6" />
+          ) : (
+            <HiOutlineMenu className="h-6 w-6" />
+          )}
+        </Button>
+        <h1 className="font-semibold text-xl text-brand-dark">{title}</h1>
       </div>
       <div className="flex flex-row gap-2">
         <Dropdown
@@ -43,17 +54,7 @@ const DashboardTopbar = ({ setIsOpen, isOpen }) => {
           <DropdownDivider />
           <DropdownItem onClick={logout}>Sign out</DropdownItem>
         </Dropdown>
-        <Button
-          color="light"
-          className="bg-brand-background border-0 lg:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? (
-            <AiOutlineClose className="h-6 w-6" />
-          ) : (
-            <HiOutlineMenu className="h-6 w-6" />
-          )}
-        </Button>
+        
       </div>
     </div>
   );
