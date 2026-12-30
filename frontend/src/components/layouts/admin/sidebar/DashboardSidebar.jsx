@@ -60,10 +60,10 @@ const SidebarAdminLayout = ({ setIsOpen, setTitle }) => {
             </SidebarItem>
             <SidebarItem
               as={Link}
-              to="/dashboard/book"
+              to="/dashboard/books"
               icon={HiOutlineBookOpen}
               className="pl-4"
-              active={pathname == "/dashboard/book"}
+              active={pathname.startsWith("/dashboard/books")}
               onClick={() => handleClick("Book")}
             >
               Books
