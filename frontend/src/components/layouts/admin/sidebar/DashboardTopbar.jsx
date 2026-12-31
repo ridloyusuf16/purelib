@@ -8,11 +8,12 @@ import {
 } from "flowbite-react";
 import { HiOutlineMenu } from "react-icons/hi";
 import { AiOutlineClose } from "react-icons/ai";
-import { useAuth } from "@/contexts/AuthContext";
+import { useLocalStorage } from "react-use";
+import { Link } from "react-router";
 
 
 const DashboardTopbar = ({ setIsOpen, isOpen, title }) => {
-  const {user, logout} = useAuth()
+  const [user,] = useLocalStorage("user", "");
 
   return (
     <div className="bg-brand-background w-full h-14 flex flex-row items-center justify-between px-6">
@@ -52,7 +53,7 @@ const DashboardTopbar = ({ setIsOpen, isOpen, title }) => {
           <DropdownItem>Profile</DropdownItem>
           <DropdownItem>Cart</DropdownItem>
           <DropdownDivider />
-          <DropdownItem onClick={logout}>Sign out</DropdownItem>
+          <DropdownItem as={Link} to="/logout" className="text-red-800 ">Logout</DropdownItem>
         </Dropdown>
         
       </div>

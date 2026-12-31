@@ -1,14 +1,16 @@
 import { Navigate, Outlet } from "react-router";
-import { useAuth } from "../contexts/AuthContext";
+// import { useAuth } from "../contexts/AuthContext";
+import { useLocalStorage } from "react-use";
 
 const ProtectedRoute = () => {
-  const { isAuthenticated, isLoading } = useAuth();
+  // const { isAuthenticated, isLoading } = useAuth();
 
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
+  const [user,] = useLocalStorage("user", "");
+  // if (isLoading) {
+  //   return <div>Loading...</div>;
+  // }
 
-  if (!isAuthenticated) {
+  if (!user) {
     return <Navigate to="/auth/login" replace />;
   }
 

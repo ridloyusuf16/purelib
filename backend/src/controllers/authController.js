@@ -164,7 +164,6 @@ const activation = async (req, res) => {
         }
     }
     */
-
   try {
     const { code } = req.body;
 
@@ -174,7 +173,7 @@ const activation = async (req, res) => {
       },
       {
         $set: { isActive: true },
-        $unset: { activationCode: '' }
+        // $unset: { activationCode: '' }
       },
       {
         returnDocument: "after",
