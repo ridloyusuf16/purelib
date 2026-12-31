@@ -4,10 +4,9 @@ import AuthLayout from "../components/layouts/AuthLayout.jsx";
 import GuestLayout from "../components/layouts/PublicLayout.jsx";
 import DashboardLayout from "@/components/layouts/admin/DashboardLayout.jsx"
 
-import Login from "../pages/auth/login";
-import Register from "../pages/auth/register/index.jsx";
-import RegisterSuccess from "../pages/auth/register/success/index.jsx";
-import Activation from "../pages/auth/activation/index.jsx";
+import Login from "@/components/auth/Login";
+import Register from "@/components/auth/Register";
+import Activation from "@/components/auth/Activation";
 import Home from "../pages/home/Home.jsx";
 
 import GuestRoute from "./GuestRoute.jsx";
@@ -17,6 +16,7 @@ import DashboardPage from "../pages/dashboard/index.jsx";
 import BookListPage from "../pages/dashboard/book/BookListPage.jsx";
 import BookDetailPage from "../pages/dashboard/book/BookDetailPage.jsx";
 import AddBookPage from "../pages/dashboard/book/AddBookPage.jsx";
+import Logout from "../components/auth/Logout.jsx";
 
 const AppRoutes = () => {
   return (
@@ -31,10 +31,10 @@ const AppRoutes = () => {
         <Route path="/auth" element={<AuthLayout />}>
           <Route index path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
-          <Route path="register/success" element={<RegisterSuccess />} />
           <Route path="activation" element={<Activation />} />
         </Route>
       </Route>
+      <Route path="/logout" element={<Logout/>} />
 
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>

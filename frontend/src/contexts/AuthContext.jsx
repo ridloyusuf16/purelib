@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
 
                 setUser(response.data ?? response);
                 setStatus("authenticated");
-            } catch (error) {
+            } catch {
                 sessionStorage.removeItem("accessToken");
 
                 setAccessToken(null);
@@ -112,7 +112,7 @@ export const AuthProvider = ({ children }) => {
     );
 }
 
-export const useAuth = () => {
+export function useAuth() {
     const context = useContext(AuthContext);
 
     if (!context) {

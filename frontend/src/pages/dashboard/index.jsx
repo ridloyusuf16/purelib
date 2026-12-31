@@ -1,7 +1,8 @@
-import { useAuth } from "../../contexts/AuthContext";
+import { useLocalStorage } from "react-use";
+// import { useAuth } from "../../contexts/AuthContext";
 
 const DashboardPage = () => {
-  const { user } = useAuth();
+  const [user, ] = useLocalStorage("user", "");
   return (
     <>
       <p>Selamat datang, {user.fullName}</p>
